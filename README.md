@@ -18,7 +18,7 @@ The calculator is separate from the WooCommerce shipping-method adapter. Packing
 
 Requires PHP 8.0+, WordPress and WooCommerce with the classic cart and checkout. Product Bundles is optional.
 
-1. Place the repository in `wp-content/plugins/warehouse-shipping-demo` and activate it.
+1. Download the ZIP from GitHub using **Code → Download ZIP**. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, upload the ZIP and activate the plugin.
 2. Review the example tariffs and capacities under **WooCommerce → Warehouse shipping demo**.
 3. In a GB shipping zone, add **Warehouse shipping demo** as the only shipping method for testing.
 4. Assign one of the shipping classes prefixed `Demo:` to each physical product and enter its weight. The standard-pallet and long-freight classes accept a per-product quantity limit. The parcel-or-pallet classes accept a separate parcel quantity limit. Variations inherit blank limits from their parent.

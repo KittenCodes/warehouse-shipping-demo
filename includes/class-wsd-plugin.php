@@ -27,7 +27,7 @@ final class WSD_Plugin {
 		if ( 'wsd_pallet_shipping' !== $method->get_method_id() ) { return $label; }
 		return preg_replace( '/^([^:]+): /', '$1:<br>', $label, 1 );
 	}
-	/** Register only the demo's own classes; leave existing shipping classes alone. */
+	/** Register the demo shipping classes alongside existing classes. */
 	public static function classes(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) || 1 === (int) get_option( 'wsd_demo_classes_created' ) ) { return; }
 		foreach ( array( 'wsd-small-shareable' => 'Demo: small shareable parcel', 'wsd-medium-shareable' => 'Demo: medium shareable parcel', 'wsd-standard-pallet' => 'Demo: standard pallet', 'wsd-dedicated-pallet' => 'Demo: dedicated pallet', 'wsd-long-freight' => 'Demo: long freight', 'wsd-small-crossover' => 'Demo: small parcel or pallet', 'wsd-medium-crossover' => 'Demo: medium parcel or pallet' ) as $slug => $name ) {

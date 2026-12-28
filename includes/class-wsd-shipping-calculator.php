@@ -33,8 +33,7 @@ final class WSD_Shipping_Calculator {
 	}
 	/**
 	 * A product can travel by parcel up to a configured quantity, then by pallet.
-	 * Keep the parcel category and per-pallet limit on the product, rather than
-	 * binding warehouse rules to database IDs or category names.
+	 * The product metadata holds the parcel category and per-pallet limit.
 	 */
 	private static function crossover_rule( WC_Product $p, float $weight, array $settings ): array {
 		$class = $p->get_shipping_class();
@@ -90,7 +89,7 @@ final class WSD_Shipping_Calculator {
 	public static function package_summary( array $package, array $s ): array {
 		$r = array( 'pallets' => 0, 'kits' => 0, 'small_parcels' => 0, 'medium_parcels' => 0, 'long_shipments' => 0, 'shared_small' => 0, 'shared_medium' => 0, 'errors' => array(), 'lines' => array() );
 		$contents = $package['contents'] ?? array();
-		// Bundle children contribute to the parent weight but are not separate consignments.
+		// Include children shipped inside a bundle in the parent’s packed weight.
 		$bundles = array();
 		foreach ( $contents as $key => $item ) {
 			if ( isset( $item['data'] ) && $item['data']->is_type( 'bundle' ) ) { $bundles[$key] = true; }
@@ -199,7 +198,7 @@ final class WSD_Shipping_Calculator {
 		}
 		return $loads;
 	}
-	/** Timed and Saturday surcharges are per order, not per pallet. */
+	/** Apply timed and Saturday surcharges once per order. */
 	public static function delivery_options( array $package, array $s ): array {
 		$r = self::package_summary( $package, $s );
 		if ( $r['errors'] || ! ( $r['pallets'] + $r['small_parcels'] + $r['medium_parcels'] + $r['long_shipments'] ) ) { return array(); }

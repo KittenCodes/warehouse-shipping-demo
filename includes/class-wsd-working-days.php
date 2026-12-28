@@ -41,8 +41,7 @@ final class WSD_Working_Days {
 	/**
 	 * Refresh England and Wales bank holidays from the official GOV.UK feed.
 	 *
-	 * A successful response is kept in both a short-lived transient and a
-	 * persistent fallback option, so checkout never relies on a live request.
+	 * Store the response in a transient and a persistent fallback option for checkout.
 	 *
 	 * @return string[]
 	 */

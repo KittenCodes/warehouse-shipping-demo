@@ -1,6 +1,6 @@
 # Warehouse Shipping Demo
 
-A WooCommerce plugin demonstrating rule-based shipping for a mixed warehouse order. The tariffs, limits and test products are fictional. This is a portfolio demonstration, not a production-ready shipping extension.
+I wrote the original WooCommerce plugin for a client who needed to calculate delivery charges for mixed parcel and pallet orders. This is a demonstration copy of that plugin, with the client's product details, shipping rates, packing limits and other business-specific information replaced with fictional examples so I can share it publicly.
 
 ## Packing and rates
 
@@ -16,7 +16,7 @@ The calculator is separate from the WooCommerce shipping-method adapter. Packing
 
 ## Try it on a test store
 
-Requires PHP 8.0+, WordPress and WooCommerce. Use the classic cart and checkout; block checkout is not supported. Product Bundles is optional.
+Requires PHP 8.0+, WordPress and WooCommerce with the classic cart and checkout. Product Bundles is optional.
 
 1. Place the repository in `wp-content/plugins/warehouse-shipping-demo` and activate it.
 2. Review the example tariffs and capacities under **WooCommerce → Warehouse shipping demo**.
@@ -25,8 +25,8 @@ Requires PHP 8.0+, WordPress and WooCommerce. Use the classic cart and checkout;
 
 For example, create a 30 kg board with the standard pallet class. Twenty units fit a 600 kg demonstration pallet; the twenty-first opens another pallet. A 3 kg fastener in the small parcel-or-pallet class with a maximum parcel quantity of three travels by parcel until the fourth unit. Add both products to one cart to compare the packing breakdown attached to each rate.
 
-The sample settings use GBP, the Europe/London timezone and GB addresses. Do not enable these example rates or optional surcharges on a live shop.
+The sample settings use GBP, the Europe/London timezone and GB addresses.
 
 ## Tests
 
-Run `php tests/run.php` for the packing, rate and calendar tests. The harness uses lightweight WordPress and WooCommerce doubles, so it does not require a WordPress installation. It does not substitute for checkout integration testing on a real shop.
+Run `php tests/run.php` from the plugin directory. The standalone PHP tests cover packing, rate and calendar calculations using lightweight WordPress and WooCommerce test doubles.

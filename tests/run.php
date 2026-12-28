@@ -56,7 +56,7 @@ function line( WC_Product $p, int $q = 1, array $extra = array() ): array { retu
 function summary( array $lines, array $settings = array() ): array { return WSD_Shipping_Calculator::package_summary(array('contents'=>$lines), array_merge(WSD_Settings::defaults(),$settings)); }
 $s = WSD_Settings::defaults();
 
-// Fictional products; the crossover thresholds are metadata, not product IDs.
+// Fictional products with crossover thresholds stored in metadata.
 $fastener = new WC_Product( 101, 3, 'wsd-small-crossover', 30, false, 0, 3 );
 $toolbox = new WC_Product( 102, 8, 'wsd-medium-crossover', 35, false, 0, 2 );
 $boxed = new WC_Product( 103, 12, 'wsd-medium-crossover', 50, false, 0, 1 );
@@ -158,7 +158,7 @@ check( false, WSD_Shipping_Calculator::destination_supported( array( 'country' =
 check( true, WSD_Shipping_Calculator::destination_supported( array( 'country' => 'GB', 'postcode' => 'TEST-1' ), $s ), 'default accepts GB' );
 check( false, WSD_Shipping_Calculator::destination_supported( array( 'country' => 'FR' ), $s ), 'other country rejected' );
 
-// Supply a fixed calendar rather than relying on the date of the test run.
+// Use a fixed calendar for repeatable delivery date tests.
 $tz = new DateTimeZone( 'Europe/London' );
 $holidays = array( '2030-01-07' );
 check( false, WSD_Working_Days::dispatch_is_deferred( new DateTimeImmutable( '2030-01-04 14:59:59', $tz ), '15:00', $holidays ), 'before cutoff' );

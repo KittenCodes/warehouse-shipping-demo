@@ -12,8 +12,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// This demo has its own option keys and shipping classes. Use a test store.
-
 define( 'WSD_SHIPPING_FILE', __FILE__ );
 define( 'WSD_SHIPPING_PATH', plugin_dir_path( __FILE__ ) );
 
